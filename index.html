@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>Goutam Jha | Stock Market Learning</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:#05070b;
+    color:#ffffff;
+}
+
+.page{
+    width:100%;
+    max-width:430px;
+    margin:auto;
+    min-height:100vh;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 80% 5%, rgba(0,220,255,.10), transparent 25%),
+        radial-gradient(circle at 0% 25%, rgba(125,70,255,.10), transparent 28%),
+        #05070b;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    position:relative;
+    padding:20px 18px 30px;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:#00c8ff;
+    filter:blur(120px);
+    opacity:.08;
+    right:-120px;
+    top:-100px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    z-index:2;
+}
+
+.brand{
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:-.5px;
+}
+
+.brand span{
+    color:#19d5ff;
+}
+
+.status{
+    font-size:10px;
+    color:#55e6a7;
+    background:rgba(49,224,151,.08);
+    border:1px solid rgba(49,224,151,.18);
+    padding:6px 9px;
+    border-radius:20px;
+}
+
+
+/* Hero badge */
+
+.badge{
+    display:inline-flex;
+    margin-top:45px;
+    padding:7px 11px;
+    border-radius:30px;
+
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.10);
+
+    color:#aeb9c9;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+h1{
+    margin-top:17px;
+    font-size:39px;
+    line-height:1.02;
+    letter-spacing:-2px;
+}
+
+h1 span{
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #72e5ff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text{
+    margin-top:15px;
+    color:#9da8b8;
+    font-size:14px;
+    line-height:1.6;
+}
+
+
+/* CTA */
+
+.primary-btn{
+    display:block;
+    width:100%;
+    margin-top:22px;
+
+    padding:16px 18px;
+
+    border-radius:14px;
+
+    text-align:center;
+    text-decoration:none;
+
+    color:white;
+
+    font-size:14px;
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7657ff,
+            #00bfe9
+        );
+
+    box-shadow:
+        0 12px 35px rgba(0,190,235,.15),
+        inset 0 1px rgba(255,255,255,.25);
+}
+
+.subtext{
+    text-align:center;
+    margin-top:9px;
+    color:#687384;
+    font-size:9px;
+}
+
+
+/* =========================
+   MARKET CARD
+========================= */
+
+.market-card{
+    position:relative;
+    margin-top:25px;
+
+    padding:17px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:1px solid rgba(255,255,255,.09);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.35);
+
+    overflow:hidden;
+}
+
+.market-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.market-name{
+    font-size:11px;
+    color:#8f9bad;
+}
+
+.market-price{
+    margin-top:4px;
+    font-size:23px;
+    font-weight:900;
+}
+
+.market-change{
+    color:#38e29b;
+    font-size:11px;
+    font-weight:800;
+}
+
+
+/* Fake chart */
+
+.chart{
+    height:120px;
+    margin-top:15px;
+    position:relative;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size:35px 30px;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.chart svg{
+    width:100%;
+    height:100%;
+}
+
+.chart-line{
+    fill:none;
+    stroke:#20d99a;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(32,217,154,.5));
+}
+
+.chart-fill{
+    fill:url(#gradient);
+    opacity:.18;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+    padding:30px 18px 10px;
+}
+
+.section-label{
+    color:#6edfff;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.section h2{
+    margin-top:7px;
+    font-size:27px;
+    line-height:1.1;
+    letter-spacing:-1px;
+}
+
+.section-desc{
+    color:#8d98a8;
+    font-size:13px;
+    margin-top:9px;
+    line-height:1.55;
+}
+
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:17px;
+}
+
+.feature{
+    padding:16px;
+
+    min-height:135px;
+
+    border-radius:17px;
+
+    background:#0c1017;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    transition:.25s;
+}
+
+.feature:hover{
+    transform:translateY(-2px);
+    border-color:rgba(0,210,255,.25);
+}
+
+.feature-icon{
+    width:36px;
+    height:36px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(113,84,255,.18),
+            rgba(0,207,255,.12)
+        );
+
+    font-size:17px;
+}
+
+.feature h3{
+    margin-top:12px;
+    font-size:13px;
+}
+
+.feature p{
+    margin-top:5px;
+    color:#758091;
+    font-size:10px;
+    line-height:1.45;
+}
+
+
+/* =========================
+   LEARNING PATH
+========================= */
+
+.learning{
+    margin-top:20px;
+    padding:18px;
+
+    border-radius:19px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(118,84,255,.10),
+            rgba(0,204,255,.04)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.learning-title{
+    font-size:14px;
+    font-weight:900;
+}
+
+.step{
+    display:flex;
+    gap:12px;
+    margin-top:16px;
+}
+
+.step-number{
+    flex:none;
+
+    width:27px;
+    height:27px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #7255ff,
+        #00c5ed
+    );
+
+    font-size:10px;
+    font-weight:900;
+}
+
+.step-content b{
+    display:block;
+    font-size:12px;
+}
+
+.step-content span{
+    display:block;
+    color:#778292;
+    font-size:10px;
+    margin-top:3px;
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile{
+    margin-top:20px;
+
+    padding:15px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    background:#0c1017;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:17px;
+}
+
+.profile-photo{
+    width:52px;
+    height:52px;
+
+    border-radius:50%;
+
+    display:grid;
+    place-items:center;
+
+    font-size:17px;
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7657ff,
+            #00c5ed
+        );
+}
+
+.profile-name{
+    font-size:14px;
+    font-weight:900;
+}
+
+.profile-role{
+    margin-top:3px;
+    color:#758092;
+    font-size:10px;
+}
+
+
+/* =========================
+   CTA SECTION
+========================= */
+
+.final{
+    margin:25px 18px 30px;
+
+    padding:24px 18px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0,215,255,.14),
+            transparent 55%
+        ),
+        #0b0f16;
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.final h2{
+    font-size:26px;
+    line-height:1.1;
+    letter-spacing:-1px;
+}
+
+.final p{
+    margin-top:9px;
+    color:#858f9f;
+    font-size:12px;
+    line-height:1.5;
+}
+
+
+/* =========================
+   DISCLAIMER
+========================= */
+
+.disclaimer{
+    padding:0 20px 100px;
+
+    color:#525d6d;
+
+    font-size:8px;
+    line-height:1.5;
+
+    text-align:center;
+}
+
+
+/* =========================
+   STICKY CTA
+========================= */
+
+.bottom-bar{
+    position:fixed;
+
+    left:50%;
+    transform:translateX(-50%);
+
+    bottom:0;
+
+    width:100%;
+    max-width:430px;
+
+    padding:10px 15px 12px;
+
+    background:
+        rgba(5,7,11,.88);
+
+    backdrop-filter:blur(18px);
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    z-index:100;
+}
+
+.bottom-btn{
+    display:block;
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:13px;
+
+    text-align:center;
+    text-decoration:none;
+
+    color:#04100a;
+
+    background:#2de49b;
+
+    font-size:13px;
+    font-weight:950;
+
+    box-shadow:
+        0 7px 25px rgba(45,228,155,.13);
+}
+
+.bottom-note{
+    text-align:center;
+    color:#586374;
+    font-size:7px;
+    margin-top:5px;
+}
+
+
+/* Desktop */
+
+@media(min-width:700px){
+
+    body{
+        padding:30px 0;
+        background:#020306;
+    }
+
+    .page{
+        border-radius:25px;
+        box-shadow:0 30px 100px rgba(0,0,0,.6);
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="glow"></div>
+
+<div class="topbar">
+
+<div class="brand">
+GOUTAM<span>JHA</span>
+</div>
+
+<div class="status">
+● MARKET LEARNING
+</div>
+
+</div>
+
+
+<div class="badge">
+📈 STOCK MARKET EDUCATION
+</div>
+
+
+<h1>
+Stop guessing.<br>
+<span>Start understanding the market.</span>
+</h1>
+
+
+<p class="hero-text">
+Learn how to understand charts, market trends,
+trading setups and risk management with practical
+stock-market education by Goutam Jha.
+</p>
+
+
+<a href="#join" class="primary-btn">
+START LEARNING →
+</a>
+
+<div class="subtext">
+Educational content • No guaranteed returns
+</div>
+
+
+
+<!-- MARKET CARD -->
+
+<div class="market-card">
+
+<div class="market-top">
+
+<div>
+<div class="market-name">
+MARKET SNAPSHOT
+</div>
+
+<div class="market-price">
+Market Mindset
+</div>
+</div>
+
+<div class="market-change">
+▲ Learn • Analyse • Improve
+</div>
+
+</div>
+
+
+<div class="chart">
+
+<svg viewBox="0 0 400 120"
+preserveAspectRatio="none">
+
+<defs>
+
+<linearGradient id="gradient"
+x1="0"
+x2="0"
+y1="0"
+y2="1">
+
+<stop
+offset="0%"
+stop-color="#20d99a"/>
+
+<stop
+offset="100%"
+stop-color="#20d99a"
+stop-opacity="0"/>
+
+</linearGradient>
+
+</defs>
+
+
+<path
+class="chart-fill"
+d="
+M0,105
+L25,92
+L50,98
+L75,75
+L100,82
+L125,65
+L150,72
+L175,48
+L200,57
+L225,38
+L250,47
+L275,28
+L300,40
+L325,20
+L350,30
+L375,10
+L400,18
+L400,120
+L0,120
+Z"/>
+
+
+<path
+class="chart-line"
+d="
+M0,105
+L25,92
+L50,98
+L75,75
+L100,82
+L125,65
+L150,72
+L175,48
+L200,57
+L225,38
+L250,47
+L275,28
+L300,40
+L325,20
+L350,30
+L375,10
+L400,18"/>
+
+</svg>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= LEARN ================= -->
+
+<section class="section">
+
+<div class="section-label">
+WHAT YOU'LL LEARN
+</div>
+
+<h2>
+Build knowledge.<br>
+Trade with discipline.
+</h2>
+
+<p class="section-desc">
+The goal isn't to chase random tips.
+It's to understand how the market works
+and make better-informed decisions.
+</p>
+
+
+
+<div class="features">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📊
+</div>
+
+<h3>
+Chart Reading
+</h3>
+
+<p>
+Understand price movement,
+patterns and important levels.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📈
+</div>
+
+<h3>
+Market Trends
+</h3>
+
+<p>
+Learn how to identify trends
+and potential setups.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🧠
+</div>
+
+<h3>
+Trading Psychology
+</h3>
+
+<p>
+Develop discipline and avoid
+emotional decisions.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🛡️
+</div>
+
+<h3>
+Risk Management
+</h3>
+
+<p>
+Understand why protecting
+capital matters.
+</p>
+
+</div>
+
+
+</div>
+
+
+
+<!-- LEARNING PATH -->
+
+<div class="learning">
+
+<div class="learning-title">
+Your Learning Path
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div class="step-content">
+
+<b>
+Understand the Basics
+</b>
+
+<span>
+Build your stock-market foundation.
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div class="step-content">
+
+<b>
+Read the Market
+</b>
+
+<span>
+Learn charts, trends and setups.
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div class="step-content">
+
+<b>
+Manage Your Risk
+</b>
+
+<span>
+Learn the importance of risk control.
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- PROFILE -->
+
+<div class="profile">
+
+<div class="profile-photo">
+GJ
+</div>
+
+<div>
+
+<div class="profile-name">
+Goutam Jha
+</div>
+
+<div class="profile-role">
+Stock Market Educator
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="final" id="join">
+
+<h2>
+Ready to understand<br>
+the market better?
+</h2>
+
+<p>
+Join the community and get access to
+stock-market learning content, insights
+and educational updates.
+</p>
+
+
+<a
+href="https://t.me/YOUR_TELEGRAM_USERNAME"
+class="primary-btn">
+
+JOIN THE COMMUNITY →
+
+</a>
+
+</section>
+
+
+
+<!-- DISCLAIMER -->
+
+<div class="disclaimer">
+
+Disclaimer: This page is for educational purposes only
+and does not constitute investment advice.
+Stock market investments are subject to market risks.
+Past performance does not guarantee future results.
+
+</div>
+
+
+
+<!-- ================= STICKY CTA ================= -->
+
+<div class="bottom-bar">
+
+<a
+href="https://t.me/YOUR_TELEGRAM_USERNAME"
+class="bottom-btn">
+
+JOIN GOUTAM JHA'S COMMUNITY →
+
+</a>
+
+<div class="bottom-note">
+Free educational community • Market risks apply
+</div>
+
+</div>
+
+
+</div>
+
+</body>
+</html>
